@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بورتفوليو | UI/UX & Media Creator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2563eb; /* أزرق احترافي */
+            --secondary-color: #fca311; /* برتقالي للإبداع */
+            --bg-color: #ffffff; /* خلفية بيضاء */
+            --bg-alt: #f8f9fa; /* رمادي فاتح جداً للأقسام البديلة */
+            --text-main: #1f2937; /* أسود هادئ للنصوص */
+            --text-light: #6b7280;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* === 1. النافبار === */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-nav {
+            padding: 10px 25px;
+            background: var(--primary-color);
+            color: #fff !important;
+            border-radius: 50px;
+        }
+
+        /* === 2. قسم البداية (Hero) === */
+        header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            padding-top: 80px; /* مسافة للنافبار */
+            background: linear-gradient(135deg, #fff 50%, #f0f7ff 100%);
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text span {
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .hero-media {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* شكل إبداعي خلف الصورة/الفيديو */
+        .hero-blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: #e0eaff;
+            border-radius: 50% 30% 70% 40% / 30% 60% 40% 70%;
+            z-index: 1;
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+
+        .hero-video-container {
+            position: relative;
+            z-index: 2;
+            width: 400px;
+            height: 500px;
+            border-radius: 200px 200px 20px 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 5px solid #fff;
+        }
+
+        .hero-video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* === 3. قسم الخدمات (Services) === */
+        .section-padding {
+            padding: 100px 5%;
+        }
+
+        .bg-light { background-color: var(--bg-alt); }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: #eef4ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            color: var(--primary-color);
+        }
+
+        /* === 4. قسم الأعمال (Portfolio) === */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: 2px solid #e5e7eb;
+            background: transparent;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: #fff;
+            box-shadow: var(--shadow);
+            height: 280px;
+            cursor: pointer;
+        }
+
+        .gallery-item img,
+        .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .gallery-item:hover img,
+        .gallery-item:hover video {
+            transform: scale(1.05);
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: #fff;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            color: #fff;
+            opacity: 0.8;
+            pointer-events: none; /* عشان الضغطة تيجي عالفيديو مش الأيقونة */
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* === 5. قسم التواصل (Contact) === */
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            background: #fff;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h3 { margin-bottom: 20px; }
+        .contact-info p { margin-bottom: 10px; color: var(--text-light); }
+
+        .contact-info i {
+            color: var(--primary-color);
+            margin-left: 10px;
+            width: 25px;
+        }
+
+        .contact-form { flex: 1; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+        .form-group textarea { height: 120px; resize: none; }
+
+        .btn-submit {
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* === الفوتر === */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #fff;
+            border-top: 1px solid #eee;
+            margin-top: 50px;
+        }
+
+        /* استجابة الموبايل */
+        @media (max-width: 768px) {
+            header { flex-direction: column-reverse; text-align: center; padding-top: 100px; height: auto; }
+            .hero-media { margin-bottom: 40px; }
+            .nav-links { display: none; } /* ممكن تضيف كود قائمة همبرجر هنا */
+            .contact-container { flex-direction: column; }
+            .hero-video-container { width: 100%; height: 350px; }
+            .hero-blob { width: 300px; height: 300px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">PORTFOLIO.</a>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#about">من أنا</a></li>
+            <li><a href="#services">خدماتي</a></li>
+            <li><a href="#portfolio">أعمالي</a></li>
+        </ul>
+        <a href="#contact" class="btn-nav">تواصل معي</a>
+    </nav>
+
+    <header id="home">
+        <div class="hero-text">
+            <h1>أصنع تجارب <br><span>بصرية رقمية</span> متكاملة</h1>
+            <p>أنا مصمم UI/UX وصانع محتوى إعلامي، أدمج بين جمال التصميم وقوة الفيديو لإنشاء قصص مؤثرة.</p>
+            <div style="margin-top: 30px;">
+                <a href="#portfolio" class="btn-nav">مشاهدة الأعمال</a>
+                <a href="#contact" style="margin-right: 15px; color: var(--text-main); font-weight: bold; text-decoration: none;">تواصل معي &larr;</a>
+            </div>
+        </div>
+
+        <div class="hero-media">
+            <div class="hero-blob"></div>
+            <div class="hero-video-container">
+                <video autoplay muted loop>
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-man-working-on-his-laptop-308-large.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </header>
+
+    <section id="services" class="section-padding bg-light">
+        <div class="section-title">
+            <h2>ماذا أقدم؟</h2>
+            <p>حلول إبداعية تجمع بين التصميم والميديا</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-pen-nib"></i></div>
+                <h3>UI/UX Design</h3>
+                <p>تصميم واجهات مستخدم عصرية تركز على تجربة الاستخدام السلسة للتطبيقات والمواقع.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-clapperboard"></i></div>
+                <h3>Video Editing</h3>
+                <p>مونتاج احترافي للفيديوهات، دمج المؤثرات البصرية، وصناعة محتوى Reels و TikTok.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                <h3>Digital Branding</h3>
+                <p>بناء هوية بصرية متكاملة للشركات الناشئة ومنصات الإعلام الرقمي.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section-padding">
+        <div class="section-title">
+            <h2>معرض الأعمال</h2>
+            <p>مختارات من أحدث المشاريع التي عملت عليها</p>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="ui">واجهات (UI/UX)</button>
+            <button class="filter-btn" data-filter="media">فيديو & ميديا</button>
+            <button class="filter-btn" data-filter="branding">هوية بصرية</button>
+        </div>
+
+        <div class="gallery">
+
+            <div class="gallery-item" data-category="media">
+                <video muted loop>
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-young-blogger-recording-video-with-her-phone-4148-large.mp4" type="video/mp4">
+                </video>
+                <div class="play-icon"><i class="fa-solid fa-play"></i></div>
+                <div class="overlay">
+                    <h3>تغطية إعلامية</h3>
+                    <p>فيديو وتصوير</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="ui">
+                <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="App UI">
+                <div class="overlay">
+                    <h3>تطبيق تعليمي</h3>
+                    <p>تصميم واجهة المستخدم</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="branding">
+                <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Branding">
+                <div class="overlay">
+                    <h3>هوية شركة تقنية</h3>
+                    <p>شعار ومطبوعات</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="media">
+                <video muted loop>
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-man-working-on-music-production-in-a-studio-2580-large.mp4" type="video/mp4">
+                </video>
+                <div class="play-icon"><i class="fa-solid fa-play"></i></div>
+                <div class="overlay">
+                    <h3>بودكاست صوتي</h3>
+                    <p>إخراج ومونتاج</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="ui">
+                <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dashboard">
+                <div class="overlay">
+                    <h3>لوحة تحكم إدارية</h3>
+                    <p>تصميم ويب</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding bg-light">
+        <div class="section-title">
+            <h2>تواصل معي</h2>
+            <p>هل لديك مشروع؟ لنبدأ العمل معاً</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>معلومات الاتصال</h3>
+                <p>أنا متاح للمشاريع الحرة والعمل عن بعد.</p>
+                <br>
+                <p><i class="fa-solid fa-envelope"></i> email@example.com</p>
+                <p><i class="fa-solid fa-phone"></i> +966 50 000 0000</p>
+                <p><i class="fa-solid fa-location-dot"></i> الرياض، المملكة العربية السعودية</p>
+
+                <div style="margin-top: 20px; font-size: 24px;">
+                    <a href="#" style="color:var(--text-main); margin-left: 15px;"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" style="color:var(--text-main); margin-left: 15px;"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" style="color:var(--text-main);"><i class="fa-brands fa-behance"></i></a>
+                </div>
+            </div>
+
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" placeholder="الاسم الكريم">
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="البريد الإلكتروني">
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="تفاصيل المشروع..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">إرسال الرسالة</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2024 - تصميم وبرمجة [اسمك]</p>
+    </footer>
+
+    <script>
+        // 1. تشغيل الفيديو عند الهوفر
+        const videos = document.querySelectorAll('.gallery-item video');
+        videos.forEach(video => {
+            const item = video.parentElement;
+            item.addEventListener('mouseenter', () => video.play());
+            item.addEventListener('mouseleave', () => {
+                video.pause();
+                video.currentTime = 0;
+            });
+        });
+
+        // 2. فلترة الأعمال
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const items = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Active Class
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                items.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
